@@ -1,6 +1,14 @@
 # Motivation
 
-In modern web if you want not just a static pages returned by server you need to write client side code on Javascript. At first this is of course just simple animations. However, as you app becoming more and more you need to write more client side code, and now it's not just simple animation, you now use ajax for give data from server and so on. Over time your code will be so large that, if required to changed it can be very difficult. Then you can think about using some of popular frameworks. Of course all of them great decide problems with data visualisation and storage, provide simple methods to work with ajax and so on. But what about interaction? How are you manage model and views ( will talk in MVC terms ). For this purposes there have controller. In controller you can manage all your views and models. But when you app is growing controller grow too. At same point your controller will so big that making changes become impossible to do, when you change something in one part of application in another part something breaks. This is fundamental problem with which you can encounter. Some simple method to change it system it is create parent controller calling mediator that redirect requests to child controllers. Main problem whith this is that mediator need to know about all another controllers. This system is tigh-coopling. We need to do it loose-coupling, but before we do it let's talk about javascript.
+In modern web if you want not just a static pages returned by server you need to write client side code on Javascript. 
+
+At first this is of course just simple animations. However, as you app becoming more and more you need to write more client side code, and now it's not just simple animation, you now use ajax for give data from server and so on. 
+
+Over time your code will be so large that, if required to changed it can be very difficult. Then you can think about using some of popular frameworks. Of course all of them great decide problems with data visualisation and storage, provide simple methods to work with ajax and so on.
+ 
+But what about interaction? How are you manage model and views ( will talk in MVC terms ). For this purposes there have controller. In controller you can manage all your views and models. But when you app is growing controller grow too. At same point your controller will so big that making changes become impossible to do, when you change something in one part of application in another part something breaks. This is fundamental problem with which you can encounter. 
+
+Some simple method to change it system it is create parent controller calling mediator that redirect requests to child controllers. Main problem whith this is that mediator need to know about all another controllers. This system is tigh-coopling. We need to do it loose-coupling, but before we do it let's talk about javascript.
 
 ## Nature of javascript
 

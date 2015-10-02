@@ -209,3 +209,37 @@ Emitter.on('do-it-event', function ( data ) {
   }
 } );
 ```
+Do you agree that it's doesn't look good? To fix this we need something different and in this case look pretty concepts of **signals** and **slots**. This approach can help to describe component interface. Signals - events which components can trigger. Slots - events listeners. And that's all! Look at previous example now with signals and slots:
+```js
+class Component extends BaseComponent {
+  constructor() {
+    super()
+  }
+ 
+  signals() {
+    return {
+      'event-to-another-component': 'toAnotherComponent',
+      'another-one-event': 'anotherOneEvent',
+      'event-to-show-error': 'error'
+    }
+  }
+
+  slots() {
+    return {
+      'on@do-it-event': function ( data ) {
+        if( data ) {
+          this.emit.toAnotherComponent();
+        } else {
+          this.emit.error( new Error( 'something bad' ) );
+        }
+      },
+      'event-from-another-component': function ( anotherData ) {
+        this.emit.anotherOneEvent( anotherData );
+      },
+      'from-another-one-event': function ( anotherOneData ) {
+        ...
+      }
+    }
+  }
+}
+```

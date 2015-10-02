@@ -251,4 +251,4 @@ class Component extends BaseComponent {
   }
 }
 ```
-Now we have visual way to see component entry and output interface points.
+Now we have visual way to see component entry and output interface points. And this is what `base-components` do. Expand idea of components with signals and slots.

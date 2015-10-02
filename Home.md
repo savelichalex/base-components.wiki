@@ -186,6 +186,26 @@ function Controller3() {
 }
 ```
 What we do? We do our system loose-coupling. In this system all three controllers it is independent mini apps which only listen events. And what is more important our mediator even does not know about them! For example if I want to create fourth controller which want to use `data-first` event I can just create it and listen this event, I don't have change mediator!
-All of this is controllers is components (Wikipedia - the constituents of a system) with his own incapsulated logic. To tell the truth mediator is also component and in system hierarchy equal to controllers. Now we would call all of them component. Each component must create and listen events by global emitter. Now our architecture is something like this:
+All of this is controllers is components (Wikipedia - the constituents of a system) with his own incapsulated logic. To tell the truth the mediator is also component and in system hierarchy equal to controllers. Now we would call all of them component. Each component must create and listen events by global emitter. Now our architecture looks like this:
 [[components.jpeg]]
 
+And that's it! This is idea of components and why this is help to build better systems. To use it right now it's only necessary library to create custom events. Or not..?
+
+Ok, I just show example
+```js
+Emitter.on('do-it-event', function ( data ) {
+  if( data ) {
+    //need data from another component
+    Emitter.trigger( 'event-to-another-component' );
+    Emitter.once( 'event-from-another-component', function ( anotherData ) {
+      //and maybe from another component
+      Emitter.trigger( 'another-one-event', anotherData );
+      Emitter.once( 'from-another-one-event', function ( anotherOneData ) {
+        ...
+      } );
+    } );
+  } else {
+    Emitter.trigger( 'event-to-show-error', new Error( 'something bad' );
+  }
+} );
+```

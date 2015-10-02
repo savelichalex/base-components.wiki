@@ -76,7 +76,7 @@ That's example show how events help to make our system more loose-coupling.
 ## Loose-coupling architecture
 
 Return to MVC and to our improved version with mediator. See it structure in picture:
-[[mvc-with-mediator.jpeg]]
+![](https://github.com/savelichalex/base-components/blob/master/docs/images/mvc-with-mediator.jpg)
 
 And code:
 `mediator.js`
@@ -128,7 +128,7 @@ function Controller3() {
 }
 ```
 As I already say the main problem of this architecture is that mediator need to know about all childs controllers. How to improve it? Let's use events! Now our structure have little changes:
-[[mvc-with-mediator-and-events.jpeg]]
+![](https://github.com/savelichalex/base-components/blob/master/docs/images/mvc-with-mediator-end-events.jpg)
 
 And refactor code:
 `mediator.js`
@@ -187,7 +187,7 @@ function Controller3() {
 ```
 What we do? We do our system loose-coupling. In this system all three controllers it is independent mini apps which only listen events. And what is more important our mediator even does not know about them! For example if I want to create fourth controller which want to use `data-first` event I can just create it and listen this event, I don't have change mediator!
 All of this is controllers is components (Wikipedia - the constituents of a system) with his own incapsulated logic. To tell the truth the mediator is also component and in system hierarchy equal to controllers. Now we would call all of them component. Each component must create and listen events by global emitter. Now our architecture looks like this:
-[[components.jpeg]]
+![](https://github.com/savelichalex/base-components/blob/master/docs/images/components.jpg)
 
 And that's it! This is idea of components and why this is help to build better systems. To use it right now it's only necessary library to create custom events. Or not..?
 

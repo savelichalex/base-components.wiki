@@ -218,9 +218,9 @@ class Component extends BaseComponent {
  
   signals() {
     return {
-      'event-to-another-component': 'toAnotherComponent',
-      'another-one-event': 'anotherOneEvent',
-      'event-to-show-error': 'error'
+      'trigger@event-to-another-component': 'toAnotherComponent',
+      'trigger@another-one-event': 'anotherOneEvent',
+      'trigger@event-to-show-error': 'error'
     }
   }
 
@@ -233,13 +233,14 @@ class Component extends BaseComponent {
           this.emit.error( new Error( 'something bad' ) );
         }
       },
-      'event-from-another-component': function ( anotherData ) {
+      'once@event-from-another-component': function ( anotherData ) {
         this.emit.anotherOneEvent( anotherData );
       },
-      'from-another-one-event': function ( anotherOneData ) {
+      'once@from-another-one-event': function ( anotherOneData ) {
         ...
       }
     }
   }
 }
 ```
+Now we have visual way to see component entry and output interface points.
